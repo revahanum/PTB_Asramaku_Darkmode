@@ -10,15 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.cobaasramaku.R
-import com.example.cobaasramaku.ui.theme.BackgroundColor
-import com.example.cobaasramaku.ui.theme.PrimaryTeal
-import com.example.cobaasramaku.ui.theme.LightTeal
 
 @Composable
 fun LoginOrSignUpScreen(
@@ -28,7 +24,7 @@ fun LoginOrSignUpScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundColor),
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ){
         Column(
@@ -54,8 +50,8 @@ fun LoginOrSignUpScreen(
                     .fillMaxWidth()
                     .height(50.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = PrimaryTeal,
-                    contentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
             ),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -74,8 +70,8 @@ fun LoginOrSignUpScreen(
                     .fillMaxWidth()
                     .height(50.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = LightTeal,
-                    contentColor = PrimaryTeal
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 ),
                 shape = RoundedCornerShape(12.dp)
             ){

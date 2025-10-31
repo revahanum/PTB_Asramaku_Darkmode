@@ -20,10 +20,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.cobaasramaku.R
-import com.example.cobaasramaku.navigation.Screen
-import com.example.cobaasramaku.ui.theme.BackgroundColor
-import com.example.cobaasramaku.ui.theme.LightTeal
-import com.example.cobaasramaku.ui.theme.PrimaryTeal
 
 @OptIn (ExperimentalMaterial3Api::class)
 @Composable
@@ -46,7 +42,7 @@ fun DashboardScreen() {
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "ASRAMAKU",
-                            color = PrimaryTeal,
+                            color = MaterialTheme.colorScheme.primary,
                             fontSize = 30.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -57,17 +53,17 @@ fun DashboardScreen() {
                         Icon(
                             imageVector = Icons.Filled.AccountCircle,
                             contentDescription = "Profile",
-                            tint = PrimaryTeal,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(40.dp)
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = BackgroundColor
+                    containerColor = MaterialTheme.colorScheme.background
                 )
             )
         },
-        containerColor = BackgroundColor
+        containerColor = MaterialTheme.colorScheme.background
     ){ paddingValues ->
         Column(
             modifier = Modifier
@@ -108,8 +104,8 @@ fun ModuleButton(
             .fillMaxWidth()
             .height(100.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = LightTeal,
-            contentColor = PrimaryTeal
+            containerColor = MaterialTheme.colorScheme.tertiary,
+            contentColor = MaterialTheme.colorScheme.onTertiary
         ),
         shape = RoundedCornerShape(16.dp)
     ){

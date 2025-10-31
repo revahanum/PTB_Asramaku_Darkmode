@@ -16,9 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.res.fontResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -27,9 +24,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.cobaasramaku.R
-import com.example.cobaasramaku.ui.theme.BackgroundColor
-import com.example.cobaasramaku.ui.theme.PrimaryTeal
-import com.example.cobaasramaku.ui.theme.LightTeal
 
 @Composable
 fun SignUpScreen(
@@ -48,7 +42,7 @@ fun SignUpScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundColor),
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -78,12 +72,13 @@ fun SignUpScreen(
                 modifier = Modifier.fillMaxWidth(),
                 isError = usernameError,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PrimaryTeal,
-                    unfocusedBorderColor = PrimaryTeal.copy(alpha = 0.5f),
-                    focusedLabelColor = PrimaryTeal,
-                    unfocusedLabelColor = PrimaryTeal.copy(alpha = 0.7f),
-                    cursorColor = PrimaryTeal,
-                    errorBorderColor = Color.Red
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    cursorColor = MaterialTheme.colorScheme.primary,
+                    focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onBackground
                 ),
                 shape = RoundedCornerShape(12.dp),
             )
@@ -103,12 +98,13 @@ fun SignUpScreen(
                 modifier = Modifier.fillMaxWidth(),
                 isError = emailError,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PrimaryTeal,
-                    unfocusedBorderColor = PrimaryTeal.copy(alpha = 0.5f),
-                    focusedLabelColor = PrimaryTeal,
-                    unfocusedLabelColor = PrimaryTeal.copy(alpha = 0.7f),
-                    cursorColor = PrimaryTeal,
-                    errorBorderColor = Color.Red
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    cursorColor = MaterialTheme.colorScheme.primary,
+                    focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onBackground
                 ),
                 shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
@@ -134,17 +130,18 @@ fun SignUpScreen(
                         Icon(
                             imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
                             contentDescription = if (passwordVisible) "Hide password" else "Show password",
-                            tint = PrimaryTeal
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PrimaryTeal,
-                    unfocusedBorderColor = PrimaryTeal.copy(alpha = 0.5f),
-                    focusedLabelColor = PrimaryTeal,
-                    unfocusedLabelColor = PrimaryTeal.copy(alpha = 0.7f),
-                    cursorColor = PrimaryTeal,
-                    errorBorderColor = Color.Red
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    cursorColor = MaterialTheme.colorScheme.primary,
+                    focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onBackground
                 ),
                 shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
@@ -157,7 +154,7 @@ fun SignUpScreen(
 
             Text(
                 text = "Forgot Password?",
-                color = PrimaryTeal,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = 12.sp,
                 modifier = Modifier.align(Alignment.End)
             )
@@ -188,8 +185,8 @@ fun SignUpScreen(
                     .fillMaxWidth()
                     .height(50.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = LightTeal,
-                    contentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
